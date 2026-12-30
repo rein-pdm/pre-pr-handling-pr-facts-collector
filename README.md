@@ -1,11 +1,11 @@
-# pr-handling-pr-facts-collector
+# pre-pr-handling-pr-facts-collector
 
 The Rust port of `pr-facts.sh`, the read-only fact collector of the Rein program `pr-handling`. It prints the facts of one pull request as one JSON line.
 
 ## Install
 
 ```sh
-cargo install --git https://github.com/rein-pdm/pr-handling-pr-facts-collector --locked
+cargo install --git https://github.com/rein-pdm/pre-pr-handling-pr-facts-collector --locked
 ```
 
 It needs `gh` and `bash`. The helper scripts stay in bash. The binary calls them.
@@ -13,9 +13,9 @@ It needs `gh` and `bash`. The helper scripts stay in bash. The binary calls them
 ## Use
 
 ```sh
-pr-handling-pr-facts-collector fideslayer/web#1650
-pr-handling-pr-facts-collector https://github.com/fideslayer/web/pull/1650
-pr-handling-pr-facts-collector fideslayer/web#1650 branch
+pre-pr-handling-pr-facts-collector fideslayer/web#1650
+pre-pr-handling-pr-facts-collector https://github.com/fideslayer/web/pull/1650
+pre-pr-handling-pr-facts-collector fideslayer/web#1650 branch
 ```
 
 With no second argument it prints the pull request facts:

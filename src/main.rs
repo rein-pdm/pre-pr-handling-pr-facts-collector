@@ -1,6 +1,6 @@
 //! Print one JSON line with the read-only facts of a pull request, for rein pr-handling.
 //!
-//! Usage: pr-handling-pr-facts-collector <pr-url | owner/repo#N> [branch]
+//! Usage: pre-pr-handling-pr-facts-collector <pr-url | owner/repo#N> [branch]
 mod facts;
 mod pr_ref;
 mod run;
@@ -10,7 +10,7 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let Some(pr) = args.first().and_then(|arg| pr_ref::parse(arg)) else {
-        eprintln!("usage: pr-handling-pr-facts-collector <pr-url | owner/repo#N> [branch]");
+        eprintln!("usage: pre-pr-handling-pr-facts-collector <pr-url | owner/repo#N> [branch]");
         return ExitCode::from(2);
     };
     let paths = facts::Paths::from_env();

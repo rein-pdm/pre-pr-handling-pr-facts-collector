@@ -94,7 +94,7 @@ pub fn pr_facts(pr: &PrRef, paths: &Paths) -> PrFacts {
             Some(out) if !out.trim().is_empty() => out.trim().to_string(),
             _ => {
                 eprintln!(
-                    "pr-handling-pr-facts-collector: the author read of {url} failed, so the PR takes the normal path. See the cause above, if any. Run code: {}",
+                    "pre-pr-handling-pr-facts-collector: the author read of {url} failed, so the PR takes the normal path. See the cause above, if any. Run code: {}",
                     run_code()
                 );
                 "error".to_string()
@@ -148,7 +148,7 @@ fn label_fact(pr: &PrRef, paths: &Paths) -> String {
         _ => {
             let shown = if found.is_empty() { "none" } else { found.as_str() };
             eprintln!(
-                "pr-handling-pr-facts-collector: the label check of {} failed (answer: {shown}), so it gets no label in this pass. See the cause above, if any, and check that pr-label is installed. Run code: {}",
+                "pre-pr-handling-pr-facts-collector: the label check of {} failed (answer: {shown}), so it gets no label in this pass. See the cause above, if any, and check that pr-label is installed. Run code: {}",
                 pr.url,
                 run_code()
             );

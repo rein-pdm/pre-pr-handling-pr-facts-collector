@@ -1,10 +1,10 @@
 [package]
-name = "pr-handling-pr-facts-collector"
+name = "pre-pr-handling-pr-facts-collector"
 version = "0.1.0"
 edition = "2024"
 description = "Print the read-only facts of a pull request for rein pr-handling"
 license = "PolyForm-Shield-1.0.0"
-repository = "https://github.com/rein-pdm/pr-handling-pr-facts-collector"
+repository = "https://github.com/rein-pdm/pre-pr-handling-pr-facts-collector"
 
 [dependencies]
 serde = { version = "1.0.230", features = ["derive"] }

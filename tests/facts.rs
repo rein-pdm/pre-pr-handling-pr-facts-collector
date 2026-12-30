@@ -8,7 +8,7 @@ use std::{
     process::{Command, Output},
 };
 
-const BIN: &str = env!("CARGO_BIN_EXE_pr-handling-pr-facts-collector");
+const BIN: &str = env!("CARGO_BIN_EXE_pre-pr-handling-pr-facts-collector");
 
 const GH_STUB: &str = r#"#!/bin/sh
 case "$*" in
