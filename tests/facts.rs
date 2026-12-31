@@ -113,6 +113,13 @@ fn open_pr_of_ours_gives_the_fast_path() {
 }
 
 #[test]
+fn obsolete_sync_of_an_open_pr_is_current() {
+    let sb = Sandbox::new("obsolete-sync");
+    let v = sb.facts("fideslayer/web#1650", &[("STUB_SYNC", "obsolete")]);
+    assert_eq!(v["needs_sync"], "current");
+}
+
+#[test]
 fn merged_pr_gives_error_for_the_open_only_facts() {
     let sb = Sandbox::new("merged");
     let v = sb.facts("fideslayer/web#1650", &[("STUB_STATE", "MERGED")]);

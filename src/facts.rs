@@ -69,7 +69,11 @@ pub fn pr_facts(pr: &PrRef, paths: &Paths) -> PrFacts {
     let (split_parts, needs_sync, label) = if open {
         (
             script_word(&paths.scripts.join("split-parts.sh"), &[url]),
-            script_word(&paths.sync.join("scripts/needs-sync.sh"), &[url]),
+            // needs-sync.sh says `obsolete` for an empty PR; pr-handling accepts `current`.
+            match script_word(&paths.sync.join("scripts/needs-sync.sh"), &[url]).as_str() {
+                "obsolete" => "current".to_string(),
+                word => word.to_string(),
+            },
             label_fact(pr, paths),
         )
     } else {
